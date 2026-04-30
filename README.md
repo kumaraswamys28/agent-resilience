@@ -1,6 +1,6 @@
 # Brain Agent Skills
 
-A collection of installable skill packages for AI coding agents (OpenCode, Claude Code, Cursor, Copilot) that solve critical agent infrastructure problems.
+A collection of installable skill packages for AI coding agents that solve critical infrastructure problems.
 
 ## Skills
 
@@ -13,12 +13,18 @@ A collection of installable skill packages for AI coding agents (OpenCode, Claud
 ## Install
 
 ```bash
-# Via npx (no install needed)
 npx brain-skills
+```
 
-# Or install globally
-npm install -g brain-skills
-brain-skills
+This runs an interactive installer that asks:
+- Which skills to install
+- Where to install (global or project)
+
+## Manual Install
+
+```bash
+npm install brain-skills
+npx brain-skills
 ```
 
 ## Usage
@@ -30,10 +36,6 @@ skill: error-recovery-kit
 skill: context-guardian
 skill: loop-interceptor
 ```
-
-## GitHub
-
-Repository: https://github.com/YOUR_USERNAME/brain-skills
 
 ## License
 

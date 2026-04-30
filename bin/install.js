@@ -2,14 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const readline = require('readline');
 
 const SKILLS_DIR = path.join(__dirname, '..', 'skills');
-const TARGET_DIRS = [
-  path.join(process.env.HOME || '', '.config', 'opencode', 'skills'),
-  path.join(process.env.HOME || '', '.claude', 'skills'),
-  path.join(process.env.HOME || '', '.agents', 'skills'),
-];
 
 const BANNER = `
 ╔════════════════════════════════════════════════════╗
@@ -22,90 +17,121 @@ function log(msg) {
   console.log(`  ${msg}`);
 }
 
-function ensureDir(dir) {
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
+function createInterface() {
+  return readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+  });
 }
 
-function copySkill(src, dest) {
-  if (!fs.existsSync(src)) {
-    log(`⚠️  Source not found: ${src}`);
-    return false;
-  }
-  ensureDir(dest);
-  fs.cpSync(src, dest, { recursive: true });
-  return true;
+function question(rl, prompt) {
+  return new Promise(resolve => rl.question(prompt, resolve));
 }
 
-function install() {
-  console.log(BANNER);
-
-  if (!fs.existsSync(SKILLS_DIR)) {
-    console.log('\n❌ Skills directory not found. Are you in the right package?');
-    process.exit(1);
-  }
-
-  const skills = fs.readdirSync(SKILLS_DIR).filter(f =>
+function getSkills() {
+  return fs.readdirSync(SKILLS_DIR).filter(f =>
     fs.statSync(path.join(SKILLS_DIR, f)).isDirectory()
   );
+}
 
-  log(`Found ${skills.length} skills to install\n`);
+function getSkillInfo(skillName) {
+  const manifestPath = path.join(SKILLS_DIR, skillName, 'manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    return JSON.parse(fs.readFileSync(manifestPath));
+  }
+  return { description: 'No description', version: '1.0.0' };
+}
+
+async function install() {
+  console.log(BANNER);
+
+  const skills = getSkills();
+  console.log(`\n📦 Found ${skills.length} skills:\n`);
+
+  skills.forEach((skill, i) => {
+    const info = getSkillInfo(skill);
+    console.log(`  ${i + 1}. ${skill}`);
+    console.log(`     ${info.description}\n`);
+  });
+
+  const rl = createInterface();
+
+  console.log('─'.repeat(50));
+  console.log('\nSelect skills to install (comma-separated, or "all"):');
+  const selected = await question(rl, '  > ');
+
+  let toInstall = [];
+  if (selected.toLowerCase() === 'all') {
+    toInstall = skills;
+  } else {
+    const indices = selected.split(',').map(s => parseInt(s.trim()) - 1).filter(n => !isNaN(n));
+    toInstall = indices.map(i => skills[i]).filter(Boolean);
+  }
+
+  if (toInstall.length === 0) {
+    console.log('\n❌ No skills selected. Exiting.');
+    rl.close();
+    return;
+  }
+
+  console.log(`\nSelected: ${toInstall.join(', ')}`);
+
+  console.log('\n📍 Install location?');
+  console.log('  1. Global (all projects)');
+  console.log('  2. Project (current directory)');
+  console.log('  3. Both');
+
+  const loc = await question(rl, '  > ');
+
+  const targets = [];
+
+  if (loc === '1' || loc === '3') {
+    targets.push({ name: 'OpenCode', path: path.join(process.env.HOME || '', '.config', 'opencode', 'skills') });
+    targets.push({ name: 'Claude Code', path: path.join(process.env.HOME || '', '.claude', 'skills') });
+    targets.push({ name: 'Cursor', path: path.join(process.env.HOME || '', '.cursor', 'skills') });
+    targets.push({ name: 'Copilot', path: path.join(process.env.HOME || '', '.github', 'skills') });
+  }
+
+  if (loc === '2' || loc === '3') {
+    const pwd = process.cwd();
+    targets.push({ name: 'Project (.opencode/skills)', path: path.join(pwd, '.opencode', 'skills') });
+    targets.push({ name: 'Project (.claude/skills)', path: path.join(pwd, '.claude', 'skills') });
+  }
+
+  console.log('\n' + '─'.repeat(50));
 
   let installed = 0;
 
-  for (const targetDir of TARGET_DIRS) {
-    if (!targetDir || targetDir === '/skills') continue;
+  for (const target of targets) {
+    if (!target.path || target.path.includes('undefined')) continue;
 
-    ensureDir(targetDir);
-    log(`📁 Installing to: ${targetDir}`);
+    console.log(`\n📁 Installing to ${target.name}:`);
+    console.log(`   ${target.path}`);
 
-    for (const skill of skills) {
+    for (const skill of toInstall) {
       const src = path.join(SKILLS_DIR, skill);
-      const dest = path.join(targetDir, skill);
+      const dest = path.join(target.path, skill);
 
-      if (copySkill(src, dest)) {
-        log(`   ✅ ${skill}`);
+      try {
+        fs.mkdirSync(target.path, { recursive: true });
+        fs.cpSync(src, dest, { recursive: true });
+        console.log(`   ✅ ${skill}`);
         installed++;
+      } catch (e) {
+        console.log(`   ⚠️  ${skill} (may already exist)`);
       }
     }
-    log('');
   }
 
+  console.log('\n' + '═'.repeat(50));
   console.log(`\n✨ Successfully installed ${installed} skill(s)!`);
-  console.log('\nUsage in your agent:');
-  console.log('  skill: error-recovery-kit');
-  console.log('  skill: context-guardian');
-  console.log('  skill: loop-interceptor');
-}
 
-function list() {
-  console.log(BANNER);
-  log('Available skills:\n');
-
-  const skills = fs.readdirSync(SKILLS_DIR).filter(f =>
-    fs.statSync(path.join(SKILLS_DIR, f)).isDirectory()
-  );
-
-  for (const skill of skills) {
-    const skillPath = path.join(SKILLS_DIR, skill);
-    const manifestPath = path.join(skillPath, 'manifest.json');
-
-    let desc = '';
-    if (fs.existsSync(manifestPath)) {
-      const manifest = JSON.parse(fs.readFileSync(manifestPath));
-      desc = manifest.description || '';
-    }
-
-    console.log(`  • ${skill}`);
-    console.log(`    ${desc}\n`);
+  console.log('\n📖 Usage in your agent:');
+  for (const skill of toInstall) {
+    console.log(`   skill: ${skill}`);
   }
+
+  rl.close();
 }
 
-const cmd = process.argv[2] || 'install';
-
-if (cmd === 'list') {
-  list();
-} else {
-  install();
-}
+install();
