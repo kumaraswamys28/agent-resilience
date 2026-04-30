@@ -20,6 +20,14 @@ These skills target the top unsolved problems in AI agent development:
 
 ## Installation
 
+### Via npx (Quick Install)
+
+```bash
+npx brain-skills
+```
+
+This copies all skills to your agent's skills directories automatically.
+
 ### Via APM (Agent Package Manager)
 
 ```bash
