@@ -1,0 +1,10 @@
+{
+  "name": "loop-interrupt",
+  "version": "1.0.0",
+  "description": "Automatic detection and intervention for repetitive agent behavior patterns",
+  "author": "brain",
+  "license": "MIT",
+  "compatibility": ["opencode", "claude-code", "cursor", "copilot"],
+  "keywords": ["loop", "detection", "intervention", "debugging"],
+  "problems_solved": ["emergent_behavior", "debugging"]
+}
