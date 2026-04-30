@@ -1,0 +1,17 @@
+name: brain-skills
+version: 1.0.0
+description: Agent infrastructure skills - error recovery, context guardian, loop detection
+author: brain
+
+dependencies:
+  - path: error-recovery-kit
+  - path: context-guardian
+  - path: loop-interceptor
+
+metadata:
+  license: MIT
+  compatibility:
+    - opencode
+    - claude-code
+    - cursor
+    - copilot
