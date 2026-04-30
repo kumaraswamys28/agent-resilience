@@ -22,7 +22,7 @@ The tools exist. GitHub has repos. But they're **passive**—they document, they
 
 Three skill packages that **do the work** instead of explaining it:
 
-### 🛡️ error-recovery
+### error-recovery
 
 **What it does:** Automatically classifies errors, applies retry strategies with exponential backoff, and implements circuit breakers to prevent cascading failures.
 
@@ -39,7 +39,7 @@ retry_with_backoff({ operation: "api_call", max_retries: 3, jitter: true })
 circuit_breaker({ name: "external_api", failure_threshold: 5 })
 ```
 
-### 🧠 context-guardian
+### context-guardian
 
 **What it does:** Proactively monitors context usage, compacts before overflow, and maintains lossless retrieval pointers so agents never lose important information.
 
@@ -56,7 +56,7 @@ compact_context({ preserve_recent: 10, create_pointers: true })
 restore_checkpoint(checkpoint_id)
 ```
 
-### ⚡ loop-interrupt
+### loop-interrupt
 
 **What it does:** Detects when agents repeat the same actions without progress, and automatically intervenes with break strategies.
 
@@ -122,11 +122,11 @@ The skills activate automatically when they detect issues—no manual invocation
 ## Compatibility
 
 Works with:
-- ✅ OpenCode
-- ✅ Claude Code  
-- ✅ Cursor
-- ✅ GitHub Copilot
-- ✅ Any agent that supports the Skills specification
+- OpenCode
+- Claude Code
+- Cursor
+- GitHub Copilot
+- Any agent that supports the Skills specification
 
 ## License
 
