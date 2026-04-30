@@ -1,5 +1,5 @@
 ---
-name: loop-interceptor
+name: loop-interrupt
 description: Automatic detection and intervention for repetitive agent behavior patterns. Detects loops before they consume excess tokens and suggests break strategies.
 ---
 

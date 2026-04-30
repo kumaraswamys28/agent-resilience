@@ -1,5 +1,5 @@
 {
-  "name": "loop-interceptor",
+  "name": "loop-interrupt",
   "version": "1.0.0",
   "description": "Automatic detection and intervention for repetitive agent behavior patterns",
   "author": "brain",

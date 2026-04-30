@@ -1,4 +1,4 @@
-# Brain Agent Skills
+# Agent Ops
 
 A collection of installable skill packages that solve critical AI agent infrastructure problems: error recovery, context management, and loop detection.
 
@@ -6,7 +6,7 @@ A collection of installable skill packages that solve critical AI agent infrastr
 
 | Skill | Description | Problems Solved |
 |-------|-------------|-----------------|
-| **error-recovery-kit** | Automated error classification, retry strategies, and graceful recovery | Error propagation (87%), Runtime reliability (96%) |
+| **error-recovery** | Automated error classification, retry strategies, and graceful recovery | Error propagation (87%), Runtime reliability (96%) |
 | **context-guardian** | Proactive context monitoring and automatic compaction before overflow | Context overflow (98%), Memory retrieval (92%) |
 | **loop-interceptor** | Automatic detection and intervention for repetitive agent behavior patterns | Emergent behavior (96%), Debugging (93%) |
 
@@ -16,26 +16,20 @@ These skills target the top unsolved problems in AI agent development:
 
 1. **Context Window Overflow (98%)** - Context Guardian proactively monitors and compacts
 2. **Unpredictable Emergent Behavior (96%)** - Loop Interceptor detects and breaks patterns
-3. **Error Propagation in Chains (87%)** - Error Recovery Kit classifies and recovers automatically
+3. **Error Propagation in Chains (87%)** - Error Recovery classifies and recovers automatically
 
 ## Installation
 
-### Via npx (Interactive)
+### Via Skills CLI
 
 ```bash
-npx brain-skills
+npx skills add yourusername/agent-ops
 ```
-
-This runs an interactive installer that lets you:
-- Select which skills to install
-- Choose install location (global/project)
 
 ### Via APM (Agent Package Manager)
 
 ```bash
-apm install brain/skills#error-recovery-kit
-apm install brain/skills#context-guardian
-apm install brain/skills#loop-interceptor
+apm install yourusername/agent-ops
 ```
 
 ### Manual Installation
@@ -44,14 +38,14 @@ Copy each skill to your agent's skills directory:
 
 ```bash
 # For OpenCode
-cp -r skills/error-recovery-kit ~/.config/opencode/skills/
-cp -r skills/context-guardian ~/.config/opencode/skills/
-cp -r skills/loop-interceptor ~/.config/opencode/skills/
+cp -r agent-ops/error-recovery ~/.config/opencode/skills/
+cp -r agent-ops/context-guardian ~/.config/opencode/skills/
+cp -r agent-ops/loop-interceptor ~/.config/opencode/skills/
 
 # For Claude Code
-cp -r skills/error-recovery-kit ~/.claude/skills/
-cp -r skills/context-guardian ~/.claude/skills/
-cp -r skills/loop-interceptor ~/.claude/skills/
+cp -r agent-ops/error-recovery ~/.claude/skills/
+cp -r agent-ops/context-guardian ~/.claude/skills/
+cp -r agent-ops/loop-interceptor ~/.claude/skills/
 ```
 
 ## Usage
@@ -59,14 +53,14 @@ cp -r skills/loop-interceptor ~/.claude/skills/
 Once installed, invoke skills when needed:
 
 ```
-skill: error-recovery-kit
+skill: error-recovery
 skill: context-guardian
-skill: loop-interceptor
+skill: loop-interrupt
 ```
 
 Each skill provides functions for automated operations:
 
-### Error Recovery Kit
+### Error Recovery
 - `error_classify()` - Classify error type and recovery strategy
 - `retry_with_backoff()` - Execute with automatic retries
 - `recover_gracefully()` - Fallback when retries fail

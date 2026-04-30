@@ -1,5 +1,5 @@
 {
-  "name": "error-recovery-kit",
+  "name": "error-recovery",
   "version": "1.0.0",
   "description": "Automated error classification, retry strategies, and graceful recovery for AI agent operations",
   "author": "brain",

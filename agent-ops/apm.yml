@@ -1,12 +1,12 @@
-name: brain-skills
+name: agent-ops
 version: 1.0.0
-description: Agent infrastructure skills - error recovery, context guardian, loop detection
+description: Agent infrastructure skills - error recovery, context guardian, loop interrupt
 author: brain
 
 dependencies:
-  - path: error-recovery-kit
+  - path: error-recovery
   - path: context-guardian
-  - path: loop-interceptor
+  - path: loop-interrupt
 
 metadata:
   license: MIT

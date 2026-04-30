@@ -1,5 +1,5 @@
 ---
-name: error-recovery-kit
+name: error-recovery
 description: Automated error classification, retry strategies, and graceful recovery for AI agent operations. Detects error patterns and applies intelligent recovery without human intervention.
 ---
 
